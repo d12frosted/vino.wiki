@@ -1,0 +1,51 @@
+<div align="left">
+<h2><img align="left" height="25" src="https://github.com/d12frosted/vino/blob/master/images/logo.png" alt="Icon">Documentation</h2>
+</div>
+
+<details open>
+<summary><b>General</b></summary>
+
+- [What is Vino?](https://github.com/d12frosted/vino/wiki#vino)
+- [Quickstart guide](https://github.com/d12frosted/vino/wiki#quickstart-guide)
+
+</details>
+
+<details open>
+<summary><b>Notes structure</b></summary>
+
+- [Understanding Vino's Structure](https://github.com/d12frosted/vino/wiki/Notes-Structure#understanding-vinos-structure)
+- [Setting tags](https://github.com/d12frosted/vino/wiki/Notes-Structure#setting-tags)
+- [Directory Structure](https://github.com/d12frosted/vino/wiki/Notes-Structure#directory-structure)
+- Note types:
+  - [Producer](https://github.com/d12frosted/vino/wiki/Producer)
+  - [Wine Entry / Cellar](https://github.com/d12frosted/vino/wiki/Wine-Entry)
+  - [Rating](https://github.com/d12frosted/vino/wiki/Rating)
+  - [Region](https://github.com/d12frosted/vino/wiki/Region)
+  - [Appellation](https://github.com/d12frosted/vino/wiki/Appellation)
+  - [Grape](https://github.com/d12frosted/vino/wiki/Grape)
+
+</details>
+
+<details open>
+<summary><b>Configuration</b></summary>
+
+- [Rating](https://github.com/d12frosted/vino/wiki/Rating-Config)
+  - Scale and Precision
+  - Rating Properties
+  - Averaging Multiple Ratings
+- Templates
+
+</details>
+
+<details open>
+<summary><b>Inventory</b></summary>
+
+</details>
+
+
+
+<details open>
+<summary><b>FAQ</b></summary>
+
+</details>
+
