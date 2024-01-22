@@ -30,10 +30,10 @@
 <summary><b>Configuration</b></summary>
 
 - [Rating](https://github.com/d12frosted/vino/wiki/Rating-Config)
-  - Scale and Precision
-  - Rating Properties
-  - Averaging Multiple Ratings
-- Templates
+  - [Scale and Precision](https://github.com/d12frosted/vino/wiki/Rating-Config#changing-scale-and-precision)
+  - [Rating Properties](https://github.com/d12frosted/vino/wiki/Rating-Config#rating-properties)
+  - [Averaging Multiple Ratings](https://github.com/d12frosted/vino/wiki/Rating-Config#rating-properties)
+- [Templates](https://github.com/d12frosted/vino/wiki/Templates)
 
 </details>
 
