@@ -7,6 +7,7 @@
 
 - [What is Vino?](https://github.com/d12frosted/vino/wiki#vino)
 - [Quickstart guide](https://github.com/d12frosted/vino/wiki#quickstart-guide)
+- [FAQ](https://github.com/d12frosted/vino/wiki/FAQ)
 
 </details>
 
@@ -38,14 +39,9 @@
 </details>
 
 <details open>
-<summary><b>Inventory</b></summary>
+<summary><b>Extensions</b></summary>
+
+- Creating Extensions
+- Inventory
 
 </details>
-
-
-
-<details open>
-<summary><b>FAQ</b></summary>
-
-</details>
-
