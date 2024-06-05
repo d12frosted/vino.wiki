@@ -4,8 +4,6 @@ At the moment, there are no special views bundles with Vino, except for [Invento
 
 This document describes usage flows and interactive functions of interest.
 
----
-
 ## TL;DR
 
 Bind and use the following interactive functions:
@@ -21,8 +19,6 @@ If you are using the `vino-inv` feature, you have additional interactive functio
 - `vino-inv-ui`: Open your inventory. Refer to [Inventory](https://github.com/d12frosted/vino/wiki/Inventory) to learn more about this feature.
 
 This is the bare minimum. Read further to learn more about these functions and discover some unmentioned ones.
-
----
 
 ## Creating and Visiting Notes
 
