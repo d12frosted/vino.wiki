@@ -16,6 +16,6 @@ My preference for Vino stems from a desire for data ownership, flexibility, and 
 Despite these advantages, I still use Vivino occasionally for:
 
 - Reading tasting notes from respected individuals, aiding in discovering new and interesting wines.
-- Sharing some of my notes with the local community, although my primary platform is Barberry Garden.
+- Sharing some of my notes with the local community, although my primary platform is [Barberry Garden](https://barberry.io), which is built on top of Vino.
 
 So, it's perfectly feasible to use both Vino and other services in tandem!
