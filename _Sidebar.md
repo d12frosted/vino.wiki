@@ -1,5 +1,5 @@
 <div align="left">
-<h2><img height="22" src="https://github.com/d12frosted/vino/blob/master/images/logo.png" alt="Icon"> Documentation</h2>
+<h2><img height="16" src="https://github.com/d12frosted/vino/blob/master/images/logo.png" alt="Icon"> Documentation</h2>
 </div>
 
 <details open>
