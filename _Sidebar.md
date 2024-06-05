@@ -7,6 +7,7 @@
 
 - [What is Vino?](https://github.com/d12frosted/vino/wiki#vino)
 - [Quickstart guide](https://github.com/d12frosted/vino/wiki#quickstart-guide)
+- [How to Use](https://github.com/d12frosted/vino/wiki/How-to-Use)
 - [FAQ](https://github.com/d12frosted/vino/wiki/FAQ)
 
 </details>
@@ -33,7 +34,7 @@
 - [Rating](https://github.com/d12frosted/vino/wiki/Rating-Config)
   - [Scale and Precision](https://github.com/d12frosted/vino/wiki/Rating-Config#changing-scale-and-precision)
   - [Rating Properties](https://github.com/d12frosted/vino/wiki/Rating-Config#rating-properties)
-  - [Averaging Multiple Ratings](https://github.com/d12frosted/vino/wiki/Rating-Config#rating-properties)
+  - [Averaging Multiple Ratings](https://github.com/d12frosted/vino/wiki/Rating-Config#averaging-multiple-ratings)
 - [Templates](https://github.com/d12frosted/vino/wiki/Templates)
 
 </details>
@@ -43,5 +44,7 @@
 
 - Creating Extensions
 - Inventory
+- Adding extra fields to cellar entries
+- Adding extra fields to rating entries
 
 </details>

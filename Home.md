@@ -76,6 +76,6 @@ While Vino is designed to work out-of-the-box in most scenarios, there are a few
 
 - Unique IDs for Notes: Every note should have a unique ID. This is generally managed by the Vulpea library.
 - Proper Tagging: Ensure that each note is appropriately tagged. For guidance on how to do this, refer to the ['Setting Tags'](https://github.com/d12frosted/vino/wiki/Notes-Structure#setting-tags) section.
-- Configure `vino-rating-props`: This variable must be set up for Vino to understand how you intend to rate your wines. Detailed instructions can be found in the 'Defining Rating' section.
+- Configure `vino-rating-props`: This variable must be set up for Vino to understand how you intend to rate your wines. Detailed instructions can be found in the ['Rating'](https://github.com/d12frosted/vino/wiki/Rating-Config) section.
 
 Apart from these mandatory configurations, Vino offers a variety of optional settings to tailor the experience to your needs. For more information on these, please visit the 'Configuration' section.
