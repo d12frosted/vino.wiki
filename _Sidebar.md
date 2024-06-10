@@ -42,7 +42,7 @@
 <details open>
 <summary><b>Extensions</b></summary>
 
-- Creating Extensions
+- [Creating Extensions](https://github.com/d12frosted/vino/wiki/Extensions)
 - Inventory
 - Adding extra fields to cellar entries
 - Adding extra fields to rating entries
