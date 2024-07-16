@@ -4,10 +4,11 @@ Vino utilizes specific templates for creating different types of notes, each tai
 
 - `vino-rating-template`: Used in the wine rating process by `vino-entry-rate`.
 - `vino-entry-template`: Used by `vino-entry-create` for general wine entries.
-- `vino-region-template`: Used by `vino-region-create`, often triggered via `vino-region-select` during `vino-entry-create`.
-- `vino-appellation-template`: Used by `vino-appellation-create`, commonly activated by `vino-region-select` as part of `vino-entry-create`.
-- `vino-grape-template`: Used by `vino-grape-create`, typically as part of `vino-entry-create` through `vino-grape-select`.
-- `vino-producer-template`: Used by `vino-producer-create`, often as part of `vino-entry-create` via `vino-producer-select`.
+- `vino-country-template`: Used by `vino-country-create`. Also triggered when selecting origin.
+- `vino-region-template`: Used by `vino-region-create`. Also triggered when selecting origin.
+- `vino-appellation-template`: Used by `vino-appellation-create`. Also triggered when selecting origin.
+- `vino-grape-template`: Used by `vino-grape-create` and in wine entry creation flow.
+- `vino-producer-template`: Used by `vino-producer-create` and in wine entry creation flow.
 
 ## Template Structure
 
@@ -31,3 +32,11 @@ Here is an example of how a template might be configured for grape notes:
 ```
 
 In this example, the `vino-grape-template` is set up to create a file with a specific naming convention in the wine/grape directory, and it includes additional tags for categorization purposes.
+
+## Enforced Values
+
+When a new note is created in Vino, certain template values are enforced. First, required tags are automatically added, even if they are not included in the template. For example, if you omit the `wine` or `grape` tags in the `vino-grape-template`, Vino will still enforce these tags.
+
+Additionally, Vino ensures that region and appellation notes include the country and, optionally, the parent region (if provided).
+
+Both behaviours are mandatory and cannot be disabled.
