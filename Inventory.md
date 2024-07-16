@@ -8,7 +8,6 @@ Vino includes a cellar tracking solution, though it must be enabled to use. The 
   - Each bottle has its own location.
   - You can leave comments on each bottle.
 - All information is stored in a separate database located at `vino-inv-db-file`. This database is the source of truth and should be securely stored.
-- Whenever a new wine entry is created, you will be prompted to acquire bottles of that wine.
 - A simple UI for managing available bottles is provided. See `vino-inv-ui` and `vino-inv-ui-mode-map`.
 
 Note: This module is in a 'beta' state, with many planned features yet to be implemented.
@@ -24,6 +23,9 @@ To set up the inventory module, call `vino-inv-setup` after `vino-setup`:
 ;; configure and initialize vino-inv
 (setq-default vino-inv-db-file (expand-file-name "wine.db" org-directory)) ; optional
 (vino-inv-setup) ; mandatory
+
+;; if you want to acquire bottles when new entry is created
+(add-hook 'vino-entry-create-handle-functions #'vino-inv-acquire)
 ```
 
 ## Hooks
