@@ -46,7 +46,10 @@
 
 - [Creating Extensions](https://github.com/d12frosted/vino/wiki/Extensions)
 - [Inventory](https://github.com/d12frosted/vino/wiki/Inventory)
-- Adding extra fields to cellar entries
-- Adding extra fields to rating entries
+- Examples:
+  - [Adding Extra Fields to Cellar Entries](https://github.com/d12frosted/vino/wiki/Extension-Examples#adding-extra-fields-to-cellar-entries)
+  - [Adding Extra Fields to Rating Entries](https://github.com/d12frosted/vino/wiki/Extension-Examples#adding-extra-fields-to-rating-entries)
+  - [Managing Finances](https://github.com/d12frosted/vino/wiki/Extension-Examples#managing-finances)
+  - [Using Bottles Marked in Inventory UI](https://github.com/d12frosted/vino/wiki/Extension-Examples#using-bottles-marked-in-inventory-ui)
 
 </details>
