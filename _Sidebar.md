@@ -22,6 +22,7 @@
   - [Producer](https://github.com/d12frosted/vino/wiki/Producer)
   - [Wine Entry / Cellar](https://github.com/d12frosted/vino/wiki/Wine-Entry)
   - [Rating](https://github.com/d12frosted/vino/wiki/Rating)
+  - [Country](https://github.com/d12frosted/vino/wiki/Country)
   - [Region](https://github.com/d12frosted/vino/wiki/Region)
   - [Appellation](https://github.com/d12frosted/vino/wiki/Appellation)
   - [Grape](https://github.com/d12frosted/vino/wiki/Grape)

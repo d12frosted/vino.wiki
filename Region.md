@@ -14,16 +14,17 @@ Here's an example of a region file format:
 
 ```
 # Example of a region file for Central Otago
-$ cat wine/region/20201214120801-central_otago.org
+$ cat wine/region/new-zealand/20201214120801-central_otago.org
 
 :PROPERTIES:
-:ID:                     0607e2f4-9b22-4267-9511-62215f544fc9
+:ID:                     c6dd1260-758e-47a2-add4-145cb7fb1413
 :END:
 #+title: Central Otago
-#+filetags: :places:barberry/public:
+#+filetags: :wine:region:barberry/public:new-zealand:
 
 - country :: [[id:d66fda8a-7b51-431d-8e85-704859703711][New Zealand]]
 - region :: [[id:5462490f-6600-4ad8-8a43-e67141d3d70f][Otago]]
-- leven :: district
+- district :: [[id:0607e2f4-9b22-4267-9511-62215f544fc9][Central Otago]]
+- resources :: [[https://www.nzwine.com/en/region/central-otago/][nzwine.com]]
 ```
 

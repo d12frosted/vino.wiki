@@ -11,9 +11,10 @@ While there are no rigid rules for organising your notes, **proper tagging is es
 1. Producer Notes (`producer`): Tagged as `wine` and `producer`. These notes represent wine producers. Vino does not expect any specific metadata for these notes.
 2. Cellar Notes / Wine Entry Notes (`cellar`): Tagged as `wine` and `cellar`. These notes represent a specific release of wine. Cellar notes should contain certain metadata, as detailed in the corresponding section.
 3. Rating Notes (`rating`): Tagged as `wine` and `rating`. These notes are ratings for specific wine entries and should include relevant metadata.
-4. Region Notes (`region`): Tagged as `wine` and `region`. These notes represent geographic wine regions.
-5. Appellation Notes (`appellation`): Tagged as `wine` and `appellation`. These notes detail specific appellations. Cellar notes may link to either regions or appellations.
-6. Grape Notes (`grape`): Tagged as `wine` and `grape`. These notes represent different grape varieties. Utilise Org Roam aliases to avoid duplication.
+4. Country Notes (`country`): Tagged as `wine` and `country`. These notes represent countries.
+5. Region Notes (`region`): Tagged as `wine` and `region`. These notes represent geographic wine regions.
+6. Appellation Notes (`appellation`): Tagged as `wine` and `appellation`. These notes detail specific appellations. Cellar notes may link to either regions or appellations.
+7. Grape Notes (`grape`): Tagged as `wine` and `grape`. These notes represent different grape varieties. Utilise Org Roam aliases to avoid duplication.
 
 For certain note types, Vino may require specific metadata. Please refer to the documentation for each note type for more details. While Vino imposes some structure, you are free to add additional text, headings, and metadata.
 
@@ -39,15 +40,25 @@ While not mandatory, it is advisable to store all wine-related notes in a dedica
 .
 └── wine
     ├── appellation
-    │   ├── cerasuolo_di_vittoria_docg.org
-    │   ├── etna_doc.org
-    │   ├── igp_terre_siciliane.org
-    │   └── ...
+    │   ├── france
+    │   │   ├── musigny_aoc.org
+    │   │   ├── nuits_saint_georges_aoc.org
+    │   │   └── ...
+    │   ├── italy
+    │   │   ├── cerasuolo_di_vittoria_docg.org
+    │   │   ├── etna_doc.org
+    │   │   ├── igp_terre_siciliane.org
+    │   │   └── ...
+    │   └── ...
     ├── cellar
     │   ├── 2c012cee-878b-4199-9d3b-782d671bd198.org
     │   ├── 4faf700f-c8b9-403d-977c-8dee9e577514.org
     │   ├── b20373db-43d3-4f2c-992c-6c6b5a4f3960.org
     │   ├── c9937e3e-c83d-4d8d-a612-6110e6706252.org
+    │   └── ...
+    ├── country
+    │   ├── italy.org
+    │   ├── france.org
     │   └── ...
     ├── grape
     │   ├── frappato.org
@@ -66,11 +77,19 @@ While not mandatory, it is advisable to store all wine-related notes in a dedica
     │   ├── a5022e95-4584-43bd-ac55-599a942a6933.org
     │   └── ...
     └── region
-        ├── central_otago.org
-        ├── gisborne.org
-        ├── kumeu.org
+        ├── new-zealand
+        │   ├── central_otago.org
+        │   ├── gisborne.org
+        │   ├── kumeu.org
+        │   └── ...
+        ├── italy
+        │   ├── sicily.org
+        │   ├── piedmont.org
+        │   └── ...
         └── ...
 ```
+
+By default Vino craetes new notes that respect the suggested structure.
 
 Other files may reside in your notes directory or the wine folder. However, dedicating specific directories for Vino files aids in better organisation. The templates in Vino are designed to support this structure out of box.
 
