@@ -10,9 +10,9 @@ Each Vino entry file must have a `cellar` tag in addition to the `wine` tag. The
 
 ## Updating Calculated Metadata
 
-To update most of the calculated metadata, use the `vino-entry-update` interactive function. This updates elements like rating and availability. Extensions should hook into this function, unless there's a specific reason not to. Titles, for instance, are updated using a separate function: `vino-entry-update-title`, which also updates the titles in all linked rating notes.
+To update most of the calculated metadata, use the `vino-entry-update` interactive function. This updates elements like rating, title, description of the linked notes. Extensions should hook into this function, unless there's a specific reason not to.
 
-Ratings are automatically updated when using the `vino-entry-rate` function and can also be manually updated with vino-entry-update.
+Ratings are automatically updated when using the `vino-entry-rate` function and can also be manually updated with `vino-entry-update`.
 
 ### Managing Availability
 

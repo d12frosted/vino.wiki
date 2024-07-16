@@ -11,8 +11,7 @@ Bind and use the following interactive functions:
 - `vino-entry-create`: Create a new wine entry using `vino-entry-template`. This function allows you to create other notes on the go—producer, region/appellation, and grapes.
 - `vino-entry-find-file`: Visit a wine entry using completion.
 - `vino-entry-rate`: Rate a given wine entry (either the one that is being visited or pick one using completion). See [Ratings](https://github.com/d12frosted/vino/wiki/Rating-Config) for configuration options. 
-- `vino-entry-update`: Update/synchronise data in the wine entry according to linked notes.
-- `vino-entry-update-title`: Update the title of a wine entry and all linked ratings. Use this after changing the producer's title, wine name, or vintage of the wine entry. This function eventually will be merged with `vino-entry-update`.
+- `vino-entry-update`: Update/synchronise data in the wine entry according to linked notes and also update title and descriptions of the linked notes.
 - `vino-entry-set-region`: Change origin of the wine entry. Avoid making any manual modifications.
 - `vino-entry-set-grapes`: Change grapes of the wine entry.
 
@@ -53,9 +52,7 @@ See 'Selecting origin' for more information about country, region and appellatio
 
 ## Wine Entry Title and Other Properties
 
-A wine entry title is composed of the producer's title, wine name, and vintage (or NV if missing). You can change it by updating any of these properties. To apply the changes (both to the wine entry and the linked rating notes), you should use `vino-entry-update-title`.
-
-Other properties (like availability and rating) can be updated using `vino-entry-update`.
+A wine entry title is composed of the producer's title, wine name, and vintage (or NV if missing). You can change it by updating any of these properties. To apply the changes (both to the wine entry and the linked rating notes), you should use `vino-entry-update`.
 
 ## Rating Wines
 
