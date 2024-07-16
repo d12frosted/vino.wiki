@@ -26,6 +26,7 @@
   - [Region](https://github.com/d12frosted/vino/wiki/Region)
   - [Appellation](https://github.com/d12frosted/vino/wiki/Appellation)
   - [Grape](https://github.com/d12frosted/vino/wiki/Grape)
+- Selecting origin (country, region, appellation)
 
 </details>
 

@@ -11,7 +11,10 @@ Bind and use the following interactive functions:
 - `vino-entry-create`: Create a new wine entry using `vino-entry-template`. This function allows you to create other notes on the go—producer, region/appellation, and grapes.
 - `vino-entry-find-file`: Visit a wine entry using completion.
 - `vino-entry-rate`: Rate a given wine entry (either the one that is being visited or pick one using completion). See [Ratings](https://github.com/d12frosted/vino/wiki/Rating-Config) for configuration options. 
-- `vino-entry-update-title`: Update the title of a wine entry and all linked ratings. Use this after changing the producer's title, wine name, or vintage of the wine entry.
+- `vino-entry-update`: Update/synchronise data in the wine entry according to linked notes.
+- `vino-entry-update-title`: Update the title of a wine entry and all linked ratings. Use this after changing the producer's title, wine name, or vintage of the wine entry. This function eventually will be merged with `vino-entry-update`.
+- `vino-entry-set-region`: Change origin of the wine entry. Avoid making any manual modifications.
+- `vino-entry-set-grapes`: Change grapes of the wine entry.
 
 If you are using the `vino-inv` feature, you have additional interactive functions:
 
@@ -38,17 +41,23 @@ This function can be extended using `vulpea-insert-handle-functions`. Refer to t
 
 Each other note type has a dedicated interactive create function. While normally you should not use them directly, you are free to use them if needed.
 
-- `vino-producer-create` / `vino-producer-visit-file`
-- `vino-region-create` / `vino-appellation-create` / `vino-region-visit-file`
-- `vino-grape-create` / `vino-grape-visit-file`
+- `vino-producer-create` / `vino-producer-find-file`
+- `vino-country-create` / `vino-country-find-file`
+- `vino-region-create` / `vino-region-find-file`
+- `vino-apellation-create` / `vino-appellation-find-file`
+- `vino-grape-create` / `vino-grape-find-file`
 
-Note that all of the mentioned `vino-*-visit-file` functions allow you to create a new note.
+Note that all of the mentioned `vino-*-find-file` functions allow you to create a new note.
 
-## Wine Entry Title
+See 'Selecting origin' for more information about country, region and appellation selection.
+
+## Wine Entry Title and Other Properties
 
 A wine entry title is composed of the producer's title, wine name, and vintage (or NV if missing). You can change it by updating any of these properties. To apply the changes (both to the wine entry and the linked rating notes), you should use `vino-entry-update-title`.
 
-## Rating wines
+Other properties (like availability and rating) can be updated using `vino-entry-update`.
+
+## Rating Wines
 
 `vino-entry-rate` allows you to rate a wine entry based on [Rating Configurations](https://github.com/d12frosted/vino/wiki/Rating-Config). It handles the linking between notes and other related tasks.
 
