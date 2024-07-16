@@ -19,3 +19,9 @@ Despite these advantages, I still use Vivino occasionally for:
 - Sharing some of my notes with the local community, although my primary platform is [Barberry Garden](https://barberry.io), which is built on top of Vino.
 
 So, it's perfectly feasible to use both Vino and other services in tandem!
+
+## Why orange wine is not included as colour out of the box?
+
+While the concept of orange wine is straightforward, defining the boundary between white and orange wines is less clear. One might argue that any deliberate skin contact qualifies a wine as orange, but I am not convinced. Additionally, the influence of maceration varies by grape variety. In my view, maceration is simply a winemaking technique, akin to oak ageing. It's an important detail to note, but not a defining characteristic.
+
+That being said, if you believe otherwise, you can easily change the value of `vino-colour-types` to include orange.
