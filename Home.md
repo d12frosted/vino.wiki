@@ -4,7 +4,7 @@
 </p>
 <p align="center">🍷 It's your cellar, your dear cantina 🍷</p>
 <p align="center">
-    <a href="https://github.com/d12frosted/vino/blob/master/LICENSE.txt"><img src="https://img.shields.io/github/license/d12frosted/vino.svg?color=green" alt="license"></a>
+    <a href="https://github.com/d12frosted/vino/blob/master/LICENSE"><img src="https://img.shields.io/github/license/d12frosted/vino.svg?color=green" alt="license"></a>
     <a href="https://github.com/d12frosted/vino/blob/master/CHANGELOG.org"><img src="https://img.shields.io/badge/view-changelog-green.svg" alt="changelog"></a>
     <a href="https://github.com/d12frosted/vino/releases"><img src="https://img.shields.io/github/v/tag/d12frosted/vino" alt="version"></a>
 </p>
