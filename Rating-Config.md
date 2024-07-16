@@ -164,6 +164,16 @@ This flexibility allows for intricate rating systems, such as deducting points f
                                     (cons res total))))))))
 ```
 
-## Averaging Multiple Ratings
+## Rating Value of Wine Entry
 
-Vino averages the scores from multiple ratings for a single wine. This approach may change in future updates as part of Vino's ongoing development.
+Each wine entry can be rated multiple times, necessitating a method to combine these ratings into a single value. By default, Vino uses the arithmetic mean. However, you can adjust this behaviour using the `vino-entry-rating-average-method` variable. The supported values are:
+
+- `amean` (default) - arithmetic mean;
+- `min` - the lowest value;
+- `max` - the highest value;
+- `oldest` - the value of the oldest rating;
+- `latest` - the value of the latest rating.
+
+In addition to these predefined algorithms, `vino-entry-rating-average-method` can be set to a custom function. When set, Vino will call this function whenever it needs to calculate the final rating of a wine entry. The function will receive a list of ratings (numbers) sorted from oldest to latest and must return a single number.
+
+Regardless of the method used, the resulting rating is rounded according to `vino-rating-precision`.
