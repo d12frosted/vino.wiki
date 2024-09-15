@@ -38,7 +38,7 @@ For extensibility, `vino-inv` provides a few abnormal hooks related to the bottl
 The bottle structure is defined as follows:
 
 ```emacs-lisp
-(cl-defstruct vino-inv-bottle id wine volume purchase-date price price-usd location source comment)
+(cl-defstruct vino-inv-bottle id wine purchase-date price price-usd location source comment)
 ```
 
 ## UI
