@@ -23,7 +23,7 @@ The definition is straightforward. Just keep in mind that you should not `save-b
 
 To add extra fields to rating entries, use the `vino-rating-create-handle-functions` abnormal hook.
 
-### Consumed Bottle ID and Volume
+### Consumed Bottle ID
 
 For example, you can include the consumed bottle ID when writing a rating. As explained in [Creating Extensions](https://github.com/d12frosted/vino/wiki/Extensions), the rating abnormal hook comes with `extra-data`, and [Inventory](https://github.com/d12frosted/vino/wiki/Inventory) populates this argument with the consumed bottle ID.
 
@@ -38,8 +38,7 @@ EXTRA-DATA contains bottle-id."
          (bottle-id (assoc-default 'bottle-id extra-data))
          (bottle (vino-inv-get-bottle bottle-id)))
     (vulpea-utils-with-note rating
-      (vulpea-buffer-meta-set "bottle" bottle-id 'append)
-      (vulpea-buffer-meta-set "volume" (vino-inv-bottle-volume bottle) 'append))))
+      (vulpea-buffer-meta-set "bottle" bottle-id 'append))))
 ```
 
 ### Location and Convives
