@@ -2,7 +2,7 @@
 
 ## Vino's Dependency on Vulpea
 
-Vino operates on top of [Vulpea][vulpea] and requires that all wine-related notes be accessible through `vulpea-db`. For detailed information on this, refer to [the Vulpea documentation][vupea].
+Vino operates on top of [Vulpea v2][vulpea] and requires that all wine-related notes be accessible through `vulpea-db`. For detailed information on this, refer to [the Vulpea documentation][vulpea].
 
 ## Organising Notes
 
@@ -14,7 +14,7 @@ While there are no rigid rules for organising your notes, **proper tagging is es
 4. Country Notes (`country`): Tagged as `wine` and `country`. These notes represent countries.
 5. Region Notes (`region`): Tagged as `wine` and `region`. These notes represent geographic wine regions.
 6. Appellation Notes (`appellation`): Tagged as `wine` and `appellation`. These notes detail specific appellations. Cellar notes may link to either regions or appellations.
-7. Grape Notes (`grape`): Tagged as `wine` and `grape`. These notes represent different grape varieties. Utilise Org Roam aliases to avoid duplication.
+7. Grape Notes (`grape`): Tagged as `wine` and `grape`. These notes represent different grape varieties. Use aliases (alternative names) to avoid duplication for grapes with multiple names.
 
 For certain note types, Vino may require specific metadata. Please refer to the documentation for each note type for more details. While Vino imposes some structure, you are free to add additional text, headings, and metadata.
 
@@ -25,12 +25,24 @@ The relationships between these note types are as follows:
 - Cellar notes link to one producer, region or appellation, multiple grapes, and multiple ratings.
 - Rating notes link to one cellar.
 
+Here's a visual representation of these relationships:
+
+```
+Producer ──┐
+           │
+Country ───┼──> Wine Entry ──> Rating
+           │         │
+Region/    │         ↓
+Appellation┘      Grapes (multiple)
+```
+
 # Setting tags
 
 You can set tags for your notes in multiple ways:
 
-1. Using Templates: This is the default method. More information can be found in the Templates section.
-2. Automatic Tagging Based on Directory: Requires additional setup, detailed in [this blog post](https://d12frosted.io/posts/2020-07-07-task-management-with-roam-vol4.html).
+1. **Using Templates** (Recommended): This is the default method. More information can be found in the [Templates](https://github.com/d12frosted/vino/wiki/Templates) section.
+2. **Automatic Tagging Based on Directory**: Requires additional setup. While the technique described in [this blog post](https://d12frosted.io/posts/2020-07-07-task-management-with-roam-vol4.html) was written for org-roam v1, the concept can be adapted for Vulpea v2.
+3. **Manual Tagging**: You can add tags manually using `#+filetags:` in your note files.
 
 # Directory Structure
 
@@ -89,9 +101,8 @@ While not mandatory, it is advisable to store all wine-related notes in a dedica
         └── ...
 ```
 
-By default Vino craetes new notes that respect the suggested structure.
+By default, Vino creates new notes that respect the suggested structure.
 
-Other files may reside in your notes directory or the wine folder. However, dedicating specific directories for Vino files aids in better organisation. The templates in Vino are designed to support this structure out of box.
+Other files may reside in your notes directory or the wine folder. However, dedicating specific directories for Vino files aids in better organisation. The templates in Vino are designed to support this structure out of the box.
 
 [vulpea]: https://github.com/d12frosted/vulpea
-[template]: https://github.com/d12frosted/vino/wiki#vino

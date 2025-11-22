@@ -2,11 +2,13 @@
 
 ## Introduction to Rating Configuration
 
-Rating wines using numerical values can be contentious but is valuable for quantifying the tasting experience. Vino accommodates several established rating scales  –5-point, 10-point, 20-point, and 100-point systems - and even allows for custom scales. This flexibility is achieved through several configuration options:
+Rating wines using numerical values can be contentious but is valuable for quantifying the tasting experience. Vino accommodates several established rating scales – 5-point, 10-point, 20-point, and 100-point systems - and even allows for custom scales. This flexibility is achieved through several configuration options:
 
 - `vino-rating-scale`: Sets the maximum score possible on your chosen scale. Default is `5.0`.
 - `vino-rating-precision`: Determines the number of decimal places for the score. Default is `1`.
 - `vino-rating-props`: Defines the rating flow, allowing you to craft unique or evolving rating systems.
+
+> **📝 Beginner's Note:** If you're new to Vino, start with the "Simple Rating" approach below. You can always switch to more complex rating systems later - Vino supports version-based rating configurations, so your old ratings will continue to work even as you evolve your system.
 
 ## Changing Scale and Precision
 
@@ -39,9 +41,40 @@ When rating a wine, you will input a score from 0 to your `vino-rating-scale`. T
 
 The multiple numerical fields enable system evolution and allow for recalculating or updating ratings with `vino-entry-update` interactive function.
 
-### Complex Rating Using `completing-read`
+**This simple approach is perfect for getting started with Vino. Many users find this sufficient for their needs.**
+
+### Intermediate Rating: Multiple Properties
+
+Before diving into complex ratings, you might want to try rating wines across a few key dimensions. Here's a simpler multi-property example:
+
+```emacs-lisp
+(setq vino-rating-props
+      `((2 . (("APPEARANCE" .
+               (("clear and brilliant" . 1)
+                ("acceptable" . 0.5)
+                ("faulty" . 0)))
+
+              ("AROMA" .
+               (("complex and pleasant" . 2)
+                ("pleasant" . 1.5)
+                ("simple" . 1)
+                ("faulty" . 0)))
+
+              ("TASTE" .
+               (("exceptional" . 2)
+                ("very good" . 1.5)
+                ("good" . 1)
+                ("acceptable" . 0.5)
+                ("poor" . 0)))))))
+```
+
+This configuration creates a 5-point scale (1 + 2 + 2 = 5 max) split across three main categories. It's a good middle ground between simple and complex.
+
+### Advanced Rating: Detailed Analysis
 
 For a more nuanced approach, Vino can calculate ratings based on responses to specific questions about the wine's characteristics. This method involves answering questions on various aspects like aroma, balance, aftertaste, etc. You name it! Here's how you can set it up:
+
+> **⚠️ Advanced Configuration:** The example below shows a comprehensive rating system. While powerful, it requires answering many questions per wine. Consider starting with the intermediate example above and adding complexity gradually.
 
 ```emacs-lisp
 (setq vino-rating-props 
@@ -131,9 +164,11 @@ The resulting data in the rating file would look something like this:
 
 Each property will have its value and max value recorded, and Vino calculates the overall score and total.
 
-### Using Functions as Properties
+### Expert Level: Using Functions as Properties
 
 For even more complexity, you can use functions as properties. These functions return a score and max score pair. For example:
+
+> **🔬 Expert Feature:** Function-based properties allow for the most sophisticated rating workflows, including interactive prompts, conditional logic, and dynamic scoring. Only use this if the standard approaches don't meet your needs.
 
 ```emacs-lisp
 (setq vino-rating-props '((3 . (("ANSWER" . (lambda () (cons 42 100)))))))

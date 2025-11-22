@@ -14,12 +14,21 @@ Vino utilizes specific templates for creating different types of notes, each tai
 
 These templates adhere to the `vulpea-create` API and are structured as property lists, supporting the following attributes:
 
-- `:file-name` (Mandatory): File name, relative to `org-roam-directory`.
+- `:file-name` (Mandatory): File name, relative to `vulpea-default-notes-directory`.
 - `:head` (Optional): Additional header content for the note.
 - `:body` (Optional): Main body of the note.
 - `:properties` (Optional): Additional properties for the `PROPERTIES` block.
 - `:context` (Optional): Extra variables used in `:file-name`, `:head`, `:body`. See `vulpea-create` for more details.
 - `:tags` (Optional): Additional tags, alongside mandatory ones specific to each note type (e.g., `wine` and `grape` for grape notes).
+
+### Template Variables
+
+Template strings support the following variables:
+
+- `${slug}`: URL-friendly slug generated from the note title
+- `${timestamp}`: Timestamp in `YYYYMMDDHHmmSS` format
+- `${id}`: Unique ID of the note
+- Any custom variables passed via `:context`
 
 ## Example Template
 
@@ -27,11 +36,34 @@ Here is an example of how a template might be configured for grape notes:
 
 ```emacs-lisp
 (setq vino-grape-template
-      '(:file-name "wine/grape/%<%Y%m%d%H%M%S>-${slug}.org"
+      '(:file-name "wine/grape/${timestamp}-${slug}.org"
         :tags ("barberry/public")))
 ```
 
 In this example, the `vino-grape-template` is set up to create a file with a specific naming convention in the wine/grape directory, and it includes additional tags for categorization purposes.
+
+### More Examples
+
+Here are examples of other templates with various customizations:
+
+```emacs-lisp
+;; Producer template with custom body
+(setq vino-producer-template
+      '(:file-name "wine/producer/${timestamp}-${slug}.org"
+        :body "* Notes\n\n* Wines\n"))
+
+;; Region template with custom context variable
+(setq vino-region-template
+      '(:file-name "wine/region/${country}/${timestamp}-${slug}.org"
+        :head "#+description: Wine region"
+        :context (:country "unknown")))
+
+;; Rating template with additional properties
+(setq vino-rating-template
+      '(:file-name "wine/rating/${timestamp}-${slug}.org"
+        :properties (("CATEGORY" . "wine-rating"))
+        :tags ("private")))
+```
 
 ## Enforced Values
 

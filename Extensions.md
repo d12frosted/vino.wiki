@@ -59,6 +59,34 @@ NOTE is a `vulpea-note'."
     (message "%s was updated" (vulpea-note-title note))))
 ```
 
+### Best Practices for Extension Handlers
+
+When writing extension handlers, follow these guidelines:
+
+1. **Always Save and Sync**: When modifying note content, call both `save-buffer` and `vulpea-db-update-file`.
+2. **Use `vulpea-utils-with-note`**: This macro automatically visits the note and provides a clean context for modifications.
+3. **Avoid Dependencies Between Handlers**: Each handler should work independently. If you need data from other handlers, re-read from the database.
+4. **Handle Errors Gracefully**: Use `condition-case` to catch potential errors and avoid breaking the hook chain.
+
+Example of a robust handler:
+
+```emacs-lisp
+(defun my-robust-entry-handler (note)
+  "Robust handler with error handling."
+  (condition-case err
+      (vulpea-utils-with-note note
+        ;; Your modifications here
+        (vulpea-buffer-meta-set "custom-field" "value" 'append)
+
+        ;; Always save and sync
+        (save-buffer)
+        (vulpea-db-update-file (buffer-file-name (buffer-base-buffer)))
+
+        (message "Successfully processed %s" (vulpea-note-title note)))
+    (error
+     (message "Error processing note: %s" (error-message-string err)))))
+```
+
 ## Rating creation handler
 
 Whenever a new rating is created, the abnormal hook `vino-rating-create-handle-functions` is invoked with the newly created `vulpea-note` and additional data as arguments. The additional data allows extensions to pass extra information to hooks. Read on to learn more.
@@ -91,15 +119,21 @@ Suppose you want to record the bottle id and its volume in the rating. Here's ho
 
 EXTRA-DATA contains bottle-id."
   (let* ((wine (vulpea-note-meta-get rating "wine" 'note))
-  
+
          ;; extract bottle id
          (bottle-id (assoc-default 'bottle-id extra-data))
-         
+
          ;; get information about bottle
          (bottle (vino-inv-get-bottle bottle-id)))
     (vulpea-utils-with-note rating
       (vulpea-buffer-meta-set "bottle" bottle-id 'append)
-      (vulpea-buffer-meta-set "volume" (vino-inv-bottle-volume bottle) 'append))))
+      (vulpea-buffer-meta-set "volume" (vino-inv-bottle-volume bottle) 'append)
+
+      ;; Save changes and update database
+      (save-buffer)
+      (vulpea-db-update-file (buffer-file-name (buffer-base-buffer))))))
 ```
+
+> **💡 Important:** When modifying note content in hooks, always save the buffer and update the database using `vulpea-db-update-file`. This ensures changes are persisted and visible to other Vino functions.
 
 Refer to the Inventory documentation for more information about bottles.
