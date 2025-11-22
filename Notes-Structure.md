@@ -1,22 +1,48 @@
 # Understanding Vino's Structure
 
-## Vino's Dependency on Vulpea
+## Built on Vulpea
 
-Vino operates on top of [Vulpea v2][vulpea] and requires that all wine-related notes be accessible through `vulpea-db`. For detailed information on this, refer to [the Vulpea documentation][vulpea].
+Vino is built on [Vulpea v2][vulpea], a note management library for Emacs. All wine-related notes must be indexed in `vulpea-db` for Vino to function properly. For more information about Vulpea's capabilities, consult [the Vulpea documentation][vulpea].
 
-## Organising Notes
+## Note Types and Tagging
 
-While there are no rigid rules for organising your notes, **proper tagging is essential** for Vino to distinguish between different types of notes. The main note types in Vino are:
+Vino identifies different note types through tags. While you're free to organize your notes however you like, **tags are mandatory**—Vino uses them to distinguish between producers, wines, ratings, and other entities.
 
-1. Producer Notes (`producer`): Tagged as `wine` and `producer`. These notes represent wine producers. Vino does not expect any specific metadata for these notes.
-2. Cellar Notes / Wine Entry Notes (`cellar`): Tagged as `wine` and `cellar`. These notes represent a specific release of wine. Cellar notes should contain certain metadata, as detailed in the corresponding section.
-3. Rating Notes (`rating`): Tagged as `wine` and `rating`. These notes are ratings for specific wine entries and should include relevant metadata.
-4. Country Notes (`country`): Tagged as `wine` and `country`. These notes represent countries.
-5. Region Notes (`region`): Tagged as `wine` and `region`. These notes represent geographic wine regions.
-6. Appellation Notes (`appellation`): Tagged as `wine` and `appellation`. These notes detail specific appellations. Cellar notes may link to either regions or appellations.
-7. Grape Notes (`grape`): Tagged as `wine` and `grape`. These notes represent different grape varieties. Use aliases (alternative names) to avoid duplication for grapes with multiple names.
+### Core Note Types
 
-For certain note types, Vino may require specific metadata. Please refer to the documentation for each note type for more details. While Vino imposes some structure, you are free to add additional text, headings, and metadata.
+Each note type requires specific tags (all notes must have the `wine` tag plus a type-specific tag):
+
+1. **Producer** (`wine` + `producer`)
+   - Represents a wine producer or winery
+   - No required metadata
+
+2. **Wine Entry / Cellar** (`wine` + `cellar`)
+   - Represents a specific wine release (producer + wine name + vintage)
+   - Requires metadata: producer, region/appellation, grapes, vintage (optional)
+
+3. **Rating** (`wine` + `rating`)
+   - Records a tasting note and score for a wine
+   - Requires metadata: wine reference, date, rating values
+
+4. **Country** (`wine` + `country`)
+   - Represents a wine-producing country
+   - No required metadata
+
+5. **Region** (`wine` + `region`)
+   - Represents a wine region within a country
+   - Requires metadata: country reference
+
+6. **Appellation** (`wine` + `appellation`)
+   - Represents a specific appellation or denomination
+   - Requires metadata: country reference
+   - Wine entries link to either a region or an appellation
+
+7. **Grape** (`wine` + `grape`)
+   - Represents a grape variety
+   - No required metadata
+   - Tip: Use aliases for grapes with multiple names (e.g., Syrah/Shiraz)
+
+While Vino enforces certain metadata requirements, you're free to add custom fields, additional text, headings, and any other information you find useful.
 
 ## Note Relationships
 
@@ -42,17 +68,28 @@ In other words:
 - A **Rating** contains a reference back to its Wine Entry.
 - A **Region** or **Appellation** contains a reference to its Country (and optionally a parent Region).
 
-# Setting tags
+## Setting Tags
 
-You can set tags for your notes in multiple ways:
+Tags can be applied to notes in several ways:
 
-1. **Using Templates** (Recommended): This is the default method. More information can be found in the [Templates](https://github.com/d12frosted/vino/wiki/Templates) section.
-2. **Automatic Tagging Based on Directory**: Requires additional setup. While the technique described in [this blog post](https://d12frosted.io/posts/2020-07-07-task-management-with-roam-vol4.html) was written for org-roam v1, the concept can be adapted for Vulpea v2.
-3. **Manual Tagging**: You can add tags manually using `#+filetags:` in your note files.
+1. **Via Templates** (Recommended)
+   - Vino's creation functions automatically apply appropriate tags
+   - Templates are configured to include required tags by default
+   - See the [Templates](https://github.com/d12frosted/vino/wiki/Templates) guide for customization
 
-# Directory Structure
+2. **Automatic Directory-Based Tagging**
+   - Apply tags automatically based on file location
+   - Requires custom configuration (advanced)
+   - While [this blog post](https://d12frosted.io/posts/2020-07-07-task-management-with-roam-vol4.html) targets org-roam v1, the concept applies to Vulpea v2 with modification
 
-While not mandatory, it is advisable to store all wine-related notes in a dedicated wine directory within your Vulpea notes directory. This helps to keep your notes organised and avoids clutter. A suggested directory structure is as follows:
+3. **Manual Tagging**
+   - Add `#+filetags:` at the top of any note file
+   - Example: `#+filetags: :wine:cellar:`
+   - Useful for correcting tags on existing notes
+
+## Recommended Directory Structure
+
+While Vino doesn't enforce a specific directory structure, organizing wine notes into dedicated folders improves clarity and reduces clutter. Here's the recommended layout:
 
 ```
 .
@@ -107,8 +144,12 @@ While not mandatory, it is advisable to store all wine-related notes in a dedica
         └── ...
 ```
 
-By default, Vino creates new notes that respect the suggested structure.
+**Key points:**
+- Vino's default templates create notes following this structure
+- Wine entries and ratings use UUIDs as filenames for uniqueness
+- Regions and appellations are organized by country
+- Other note types use descriptive filenames
 
-Other files may reside in your notes directory or the wine folder. However, dedicating specific directories for Vino files aids in better organisation. The templates in Vino are designed to support this structure out of the box.
+You can customize this structure by modifying Vino's templates. Non-wine notes can coexist in the same directories—Vino uses tags, not file locations, to identify wine-related content.
 
 [vulpea]: https://github.com/d12frosted/vulpea
