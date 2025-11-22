@@ -28,13 +28,22 @@ The relationships between these note types are as follows:
 Here's a visual representation of these relationships:
 
 ```
-Producer ──┐
-           │
-Country ───┼──> Wine Entry ──> Rating
-           │         │
-Region/    │         ↓
-Appellation┘      Grapes (multiple)
+                Producer
+                   ↑
+                   │
+        Country ←──┼──── Wine Entry ──> Rating
+           ↑       │         │
+           │       │         ↓
+        Region/    │      Grapes
+        Appellation←┘      (multiple)
 ```
+
+In other words, a Wine Entry contains references to:
+- One Producer
+- One Country (directly or via Region/Appellation)
+- One Region or Appellation (which itself references a Country)
+- Multiple Grapes
+- Multiple Ratings (and each Rating references back to its Wine Entry)
 
 # Setting tags
 
