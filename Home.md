@@ -15,7 +15,7 @@ Vino is an advanced Emacs program tailored for managing wine cellars. It boasts 
 
 Explore [Barberry Garden](https://barberry.io) to see the potential of what can be developed using Vino and its companion, [Vulpea](https://github.com/d12frosted/vulpea).
 
-> **⚠️ Important:** As of Vino 0.4.1, Vulpea v2 is required. Vulpea v2 no longer depends on org-roam and uses a different setup process. If you're upgrading from an earlier version, please review the updated installation instructions below carefully.
+> **⚠️ Important:** As of Vino 0.5.0, Vulpea v2 is required. Vulpea v2 no longer depends on org-roam and uses a different setup process. If you're upgrading from an earlier version, please review the updated installation instructions below carefully.
 
 ## Quickstart guide
 
