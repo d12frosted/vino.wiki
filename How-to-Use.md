@@ -1,45 +1,47 @@
-Notes are the pillars of Vino. The notes are regular Org Mode files with defined structure, which can be extended (see 'Extensions' section).
+Vino is built around notes—structured Org Mode files that represent your wines, ratings, producers, and more. These notes follow a defined structure but can be extended to suit your needs (see the Extensions section).
 
-At the moment, there are no special views bundles with Vino, except for [Inventory](https://github.com/d12frosted/vino/wiki/Inventory) which comes with its own UI.
+While Vino doesn't provide specialized views for most features, it does include a dedicated UI for the [Inventory](https://github.com/d12frosted/vino/wiki/Inventory) feature.
 
-This document describes usage flows and interactive functions of interest.
+This guide covers the essential workflows and interactive functions you'll use with Vino.
 
-## TL;DR
+## Quick Reference
 
-Bind and use the following interactive functions:
+Bind these essential interactive functions to keys for easy access:
 
-- `vino-entry-create`: Create a new wine entry using `vino-entry-template`. This function allows you to create other notes on the go—producer, region/appellation, and grapes.
-- `vino-entry-find-file`: Visit a wine entry using completion.
-- `vino-entry-rate`: Rate a given wine entry (either the one that is being visited or pick one using completion). See [Ratings](https://github.com/d12frosted/vino/wiki/Rating-Config) for configuration options.
-- `vino-entry-update`: Update/synchronise data in the wine entry according to linked notes and also update title and descriptions of the linked notes.
-- `vino-entry-set-region`: Change origin of the wine entry. Avoid making any manual modifications.
-- `vino-entry-set-grapes`: Change grapes of the wine entry.
-- `vino-entry-set-price`: Set or update the price of a wine entry.
+**Core Functions:**
+- `vino-entry-create`: Create a new wine entry. Prompts for all required information and allows you to create related notes (producer, region/appellation, grapes) on the fly.
+- `vino-entry-find-file`: Find and visit a wine entry using completion.
+- `vino-entry-rate`: Rate a wine entry. Works with the current entry or lets you select one. See [Rating Configuration](https://github.com/d12frosted/vino/wiki/Rating-Config) for setup.
+- `vino-entry-update`: Synchronize a wine entry with its linked notes. Updates titles, ratings, and metadata to ensure consistency.
+- `vino-entry-set-region`: Change a wine's origin (country, region, or appellation). Use this instead of manual edits.
+- `vino-entry-set-grapes`: Update the grape varieties for a wine.
+- `vino-entry-set-price`: Set or update a wine's price.
 
-If you are using the `vino-inv` feature, you have additional interactive functions:
+**Inventory Functions** (if using `vino-inv`):
+- `vino-inv-consume`: Mark a bottle as consumed and optionally rate it. Preferred over `vino-entry-rate` when tracking inventory, as it records additional metadata (bottle ID, volume, etc.).
+- `vino-inv-ui`: Open the inventory management interface. See [Inventory](https://github.com/d12frosted/vino/wiki/Inventory) for details.
 
-- `vino-inv-consume`: Consume and optionally rate a specific bottle from your inventory. This should be used instead of `vino-entry-rate` as `vino-inv-consume` registers more meta-information to the rating note.
-- `vino-inv-ui`: Open your inventory. Refer to [Inventory](https://github.com/d12frosted/vino/wiki/Inventory) to learn more about this feature.
-
-This is the bare minimum. Read further to learn more about these functions and discover some unmentioned ones.
+Read on to learn more about these functions and discover additional features.
 
 ## Creating and Visiting Notes
 
-While Vino works with regular Org Mode files, it's best to use dedicated functions to create notes for Vino as they ensure all required information is provided.
+While Vino notes are standard Org Mode files, you should use Vino's dedicated creation functions. These ensure all required information is properly captured and formatted.
 
-You can also use `vulpea-find` to select and visit Vino notes, but Vino provides dedicated functions for that.
+You can use `vulpea-find` to locate and visit any Vino note, but Vino's specialized functions provide wine-specific features and validation.
 
-### Wine Entry
+### Wine Entries
 
-`vino-entry-create` is an interactive function to create a new wine entry using `vino-entry-template`. You should bind and use it whenever you want to create a new entry as it queries all the information required by `vino` and also allows you to create other notes on the go (producer, region/appellation, and grapes).
+**Creating**: Use `vino-entry-create` to create a new wine entry. This interactive function:
+- Uses your configured `vino-entry-template`
+- Prompts for all required wine information
+- Allows you to create related notes (producer, region/appellation, grapes) during the process
+- Can be extended via `vino-entry-create-handle-functions` hooks (see Extensions)
 
-This function can be extended using `vulpea-insert-handle-functions`. Refer to the 'Extensions' section for more information.
+**Visiting**: Use `vino-entry-find-file` to find and open a wine entry. It provides completion based on wine titles, making it easy to locate specific wines.
 
-`vino-entry-find-file` is an interactive function to visit a wine entry by picking one using a completion interface (based on the title of the wine entry).
+### Supporting Notes
 
-### Other Notes
-
-Each other note type has a dedicated interactive create function. While normally you should not use them directly, you are free to use them if needed.
+Each note type (producer, country, region, appellation, grape) has dedicated creation and find functions. While you typically create these through the wine entry workflow, you can also create them directly:
 
 - `vino-producer-create` / `vino-producer-find-file`
 - `vino-country-create` / `vino-country-find-file`
@@ -47,21 +49,29 @@ Each other note type has a dedicated interactive create function. While normally
 - `vino-appellation-create` / `vino-appellation-find-file`
 - `vino-grape-create` / `vino-grape-find-file`
 
-Note that all of the mentioned `vino-*-find-file` functions allow you to create a new note.
+All `vino-*-find-file` functions allow you to create a new note if it doesn't exist yet.
 
-See 'Selecting origin' for more information about country, region and appellation selection.
+For more details on origin selection, see [Selecting Origin](https://github.com/d12frosted/vino/wiki/Selecting-Origin).
 
-## Wine Entry Title and Other Properties
+## Wine Entry Titles and Properties
 
-A wine entry title is composed of the producer's title, wine name, and vintage (or NV if missing). You can change it by updating any of these properties. To apply the changes (both to the wine entry and the linked rating notes), you should use `vino-entry-update`.
+Wine entry titles follow this format: **Producer Name Wine Name Vintage** (or **Producer Name Wine Name NV** if no vintage).
+
+The title is automatically generated from the entry's metadata. If you modify the producer, wine name, or vintage properties, run `vino-entry-update` to regenerate the title. This function also updates all linked rating note titles to maintain consistency.
 
 ## Rating Wines
 
-`vino-entry-rate` allows you to rate a wine entry based on [Rating Configurations](https://github.com/d12frosted/vino/wiki/Rating-Config). It handles the linking between notes and other related tasks.
+Use `vino-entry-rate` to create a rating for a wine entry. This function:
+- Uses your configured rating system (see [Rating Configuration](https://github.com/d12frosted/vino/wiki/Rating-Config))
+- Creates a new rating note
+- Links it to the wine entry
+- Updates the wine's overall rating
 
-If you are using the Inventory feature, you should use `vino-inv-consume` instead as it also manages your inventory state and optionally allows you to rate the wine while populating it with additional information (like bottle ID and volume).
+**With Inventory Tracking**: If you're using the Inventory feature, use `vino-inv-consume` instead. It performs all the same rating tasks while also:
+- Managing inventory state (marking bottles as consumed)
+- Recording additional metadata (bottle ID, volume, consumption date)
 
-This function can be extended using `vino-rating-create-handle-functions`. Refer to the [Extensions](https://github.com/d12frosted/vino/wiki/Extensions) section for more information.
+You can extend the rating process using `vino-rating-create-handle-functions` hooks. See the [Extensions](https://github.com/d12frosted/vino/wiki/Extensions) guide for details.
 
 ## Additional Wine Entry Functions
 
@@ -73,22 +83,29 @@ Beyond the core functions listed above, Vino provides several utility functions:
 - `vino-entry-set-grapes`: Interactively select and set grape varieties for a wine entry.
 - `vino-entry-set-region`: Change the origin (country, region, or appellation) of a wine entry. This function ensures all related metadata is properly updated.
 
-### Updating Wine Entries
+### Synchronizing Wine Entries
 
-`vino-entry-update` is a crucial function that synchronizes data across your wine notes. It:
+`vino-entry-update` is a critical maintenance function that keeps your wine data consistent. When run, it:
 
-- Updates wine entry titles based on producer, name, and vintage
-- Updates all linked rating note titles to match
-- Recalculates the overall rating from individual ratings
-- Ensures consistency across your cellar
+- Regenerates the wine entry title from its metadata (producer, name, vintage)
+- Updates all linked rating note titles to match the new wine title
+- Recalculates the wine's overall rating from all individual ratings
+- Ensures all data remains synchronized across related notes
 
-It's recommended to run this function whenever you modify producer names, wine names, vintages, or ratings manually.
+**When to use**: Run this function after manually editing:
+- Producer names
+- Wine names
+- Vintage information
+- Rating properties (when you've changed your rating system)
 
 ## Inventory Management
 
-If you've enabled the `vino-inv` feature (see [Inventory](https://github.com/d12frosted/vino/wiki/Inventory)), additional functions become available:
+The `vino-inv` feature adds cellar tracking capabilities. After enabling it (see [Inventory](https://github.com/d12frosted/vino/wiki/Inventory)), you gain access to these functions:
 
-- `vino-inv-acquire`: Add bottles to your inventory for a specific wine entry. This is automatically called when creating new entries if you've registered the hook.
-- `vino-inv-consume`: Mark a bottle as consumed and optionally rate it. This is the preferred way to rate wines when using inventory tracking.
-- `vino-inv-ui`: Open the inventory user interface to view and manage your bottles.
-- `vino-inv-update-availability`: Update the availability count for a wine entry based on inventory data.
+- `vino-inv-acquire`: Add bottles to your inventory for a wine entry. Captures details like purchase price, location, and acquisition date. Can be automatically triggered when creating new wine entries by registering the appropriate hook.
+
+- `vino-inv-consume`: Record bottle consumption. Marks a specific bottle as consumed and optionally creates a rating with enhanced metadata (bottle ID, volume, etc.). Use this instead of `vino-entry-rate` when tracking inventory.
+
+- `vino-inv-ui`: Launch the inventory management interface. Provides a visual overview of your cellar with filtering, sorting, and batch operations.
+
+- `vino-inv-update-availability`: Recalculate a wine entry's availability count based on current inventory data. Useful after manual inventory adjustments.

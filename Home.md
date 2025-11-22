@@ -11,23 +11,23 @@
 
 ## What is Vino?
 
-Vino is an advanced Emacs program tailored for managing wine cellars. It boasts a variety of built-in features, including wine rating and cellar tracking, alongside extension points for customisation. Importantly, Vino does not come preloaded with a database of wine-related information such as regions, appellations, grape varieties, producers, or specific wines. This design choice allows for a more personalised experience.
+Vino is an advanced Emacs program designed for managing wine cellars. It provides built-in features for wine rating and cellar tracking, along with powerful extension points for customization. Unlike other wine management tools, Vino does not come with a pre-populated database of wine-related information (regions, appellations, grape varieties, producers, or wines). Instead, you build your own knowledge base, creating a truly personalized experience tailored to your collection and preferences.
 
-Explore [Barberry Garden](https://barberry.io) to see the potential of what can be developed using Vino and its companion, [Vulpea](https://github.com/d12frosted/vulpea).
+To see what's possible with Vino, explore [Barberry Garden](https://barberry.io)—a showcase of features built using Vino and its companion library, [Vulpea](https://github.com/d12frosted/vulpea).
 
 > **⚠️ Important:** As of Vino 0.5.0, Vulpea v2 is required. Vulpea v2 no longer depends on org-roam and uses a different setup process. If you're upgrading from an earlier version, please review the updated installation instructions below carefully.
 
-## Quickstart guide
+## Quick Start Guide
 
-Currently, Vino is not available on MELPA. However, you can manually install it using various tools like [straight](https://github.com/raxod502/straight), [quelpa](https://github.com/quelpa/quelpa), or others.
+Vino is not currently available on MELPA. You can install it manually using package managers like [straight](https://github.com/raxod502/straight) or [quelpa](https://github.com/quelpa/quelpa).
 
-### Initial setup
+### Installation
 
-After installation, configure and enable Vino by running `vino-setup`. Remember, Vino requires [Vulpea v2](https://github.com/d12frosted/vulpea) as a dependency.
+Vino requires [Vulpea v2](https://github.com/d12frosted/vulpea) as a dependency. After installing both packages, initialize Vino by calling `vino-setup`.
 
 #### Using `straight`
 
-To install using straight, follow these steps:
+Follow these steps to install with straight:
 
 1. Install and configure Vulpea v2:
 
@@ -42,18 +42,20 @@ To install using straight, follow these steps:
    (vulpea-db-autosync-mode +1)
    ```
 
-2. Install and setup Vino:
+2. Install and configure Vino:
 
    ```emacs-lisp
+   ;; Configure rating system (5-point scale with 1 decimal place)
    (setq-default vino-rating-scale 5.0
                  vino-rating-precision 1
                  vino-rating-props `((1 . ((SCORE . 5.0)))))
 
+   ;; Install Vino
    (straight-use-package
     '(vino :type git :host github :repo "d12frosted/vino"))
    (vino-setup)
 
-   ;; Optionally perform initial database sync
+   ;; Optional: Perform initial database synchronization
    (vulpea-db-sync-full-scan 'force)
    ```
 
@@ -87,25 +89,25 @@ If you have [integrated straight](https://github.com/raxod502/straight.el/#integ
   (vulpea-db-sync-full-scan 'force))
 ```
 
-### Mandatory configuration
+### Required Configuration
 
-While Vino is designed to work out-of-the-box in most scenarios, there are a few essential requirements to ensure its proper functioning:
+While Vino works out-of-the-box in most scenarios, a few essential configurations ensure proper functionality:
 
-- **Vulpea v2 Configuration**: You must configure `vulpea-db-location` and `vulpea-db-sync-directories`, and enable `vulpea-db-autosync-mode`. See the setup examples above.
-- **Unique IDs for Notes**: Every note should have a unique ID. This is generally managed by the Vulpea library.
-- **Proper Tagging**: Ensure that each note is appropriately tagged. For guidance on how to do this, refer to the ['Setting Tags'](https://github.com/d12frosted/vino/wiki/Notes-Structure#setting-tags) section.
-- **Configure `vino-rating-props`**: This variable must be set up for Vino to understand how you intend to rate your wines. Detailed instructions can be found in the ['Rating'](https://github.com/d12frosted/vino/wiki/Rating-Config) section.
+- **Vulpea v2 Configuration**: Configure `vulpea-db-location` and `vulpea-db-sync-directories`, then enable `vulpea-db-autosync-mode`. See the setup examples above for details.
+- **Unique Note IDs**: Every note must have a unique ID. Vulpea handles this automatically when creating notes.
+- **Proper Tagging**: Notes must be tagged appropriately for Vino to identify them. See the [Setting Tags](https://github.com/d12frosted/vino/wiki/Notes-Structure#setting-tags) guide for instructions.
+- **Rating Configuration**: Configure `vino-rating-props` to define how you rate wines. See the [Rating Configuration](https://github.com/d12frosted/vino/wiki/Rating-Config) guide for detailed instructions and examples.
 
-### Quick Start Checklist
+### Pre-Flight Checklist
 
-Before using Vino, ensure:
+Before using Vino, verify that:
 
 - [ ] Vulpea v2 is installed and configured
 - [ ] `vulpea-db-location` points to your database file
-- [ ] `vulpea-db-sync-directories` includes your notes directory
+- [ ] `vulpea-db-sync-directories` includes the directory containing your notes
 - [ ] `vulpea-db-autosync-mode` is enabled
 - [ ] `vino-rating-props` is configured
-- [ ] You've run `vino-setup`
-- [ ] (Optional) Run initial database sync: `(vulpea-db-sync-full-scan 'force)`
+- [ ] You've called `vino-setup`
+- [ ] (Optional) You've performed an initial database sync: `(vulpea-db-sync-full-scan 'force)`
 
-Apart from these mandatory configurations, Vino offers a variety of optional settings to tailor the experience to your needs. For more information on these, please visit the 'Configuration' section.
+Beyond these required settings, Vino offers numerous optional configurations to customize your experience. Explore the Configuration section to learn more.
